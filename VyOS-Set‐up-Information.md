@@ -1,0 +1,40 @@
+# VyOS Firewall Configuration
+
+All `set` commands are proceeded by the `configure` command, and followed by `commit` and `save`. `exit` is used once all is saved. No limit on `set` commands in between `configure` and `commit`.
+
+### Set hostname
+`set system host-name [hostname]`
+
+### Interfaces
+To view interfaces, use `show interfaces`
+
+Set description:
+
+`set interfaces ethernet eth[X] description [desc]`
+
+Set IPAddresses:
+
+`set interfaces ethernet eth[X] address [ipaddress]/[mask]`
+
+### Gateway
+`set protocols static route 0.0.0.0/0 next-hop [ipaddress]`
+
+`set system name-server [ipaddress]`
+
+### NAT
+`set nat source rule 10 description "[desc]"`
+
+`set nat source rule 10 outbound-interface eth[X]`
+
+`set nat source rule 10 source address [ipaddress]/[mask]`
+
+`set nat source rule 10 translation address masquerade`
+
+### DNS Forwarding
+`set service dns forwarding listen-address 172.16.50.2`
+
+`set service dns forwarding allow-from 172.16.50.0/29`
+
+`set service dns forwarding system`
+
+### END
