@@ -37,4 +37,28 @@ Set IPAddresses:
 
 `set service dns forwarding system`
 
+
+##### Adding user
+
+`set system login user <name> full-name "<string>"`
+
+##### Changing password
+
+`set system login user <name> authentication plaintest-password <password>`
+
+
+
+##### Send logs
+
+`set system syslog host <address> facility authpriv level info`
+
+`commit`
+
+`save`
+
+`exit`
+
+##### Remove log sending
+`delete system syslog host <address> facility authpriv level info`
+
 ### END
